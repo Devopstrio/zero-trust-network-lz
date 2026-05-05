@@ -4,7 +4,7 @@
 
 <h1>Zero Trust Network Landing Zone</h1>
 
-<p><strong>The Strategic Foundation for Enterprise Network Security, Identity-Driven Landing Zones, and Compliant Micro-Segmentation using Infrastructure as Code</strong></p>
+<p><strong>The Strategic Foundation for Enterprise Network Security, Identity-Driven Landing Zones, and Compliant Micro-Segmentation.</strong></p>
 
 [![Standard: Zero-Trust-Excellence](https://img.shields.io/badge/Standard-Zero--Trust--Excellence-blue.svg?style=for-the-badge&labelColor=000000)]()
 [![Status: Production--Ready](https://img.shields.io/badge/Status-Production--Ready-emerald.svg?style=for-the-badge&labelColor=000000)]()
@@ -13,7 +13,7 @@
 <br/>
 
 > **"Identity is the new perimeter; the landing zone is the foundation."** 
-> Zero Trust Network Landing Zone (ZT-LZ) is an enterprise-grade platform designed to provide a secure, measurable, and highly automated foundation for global cloud network transformation. It orchestrates the complex lifecycle of identity-aware infrastructure—from modular networking and identity foundations to automated micro-segmentation, traffic inspection, and unified security governance. By providing a centralized command center with unified zero-trust-as-code modules, automated enforcement pipelines, and immutable infrastructure logs, it enables organizations to eliminate legacy perimeter-based security, ensure least-privilege access, and drive secure digital transformation across the entire enterprise ecosystem.
+> **Zero Trust Network Landing Zone** is an enterprise-grade platform designed to provide a secure, measurable, and highly automated foundation for global cloud network transformation. It orchestrates the complex lifecycle of identity-aware infrastructure—from modular networking and identity foundations to automated micro-segmentation and traffic inspection.
 
 </div>
 
@@ -23,536 +23,260 @@
 
 Legacy network architectures and fragmented security controls are strategic operational liabilities; lack of a unified zero-trust foundation is a primary barrier to secure cloud adoption. Organizations fail to scale their secure applications not because of a lack of firewalls, but because of fragmented identity standards, lack of automated micro-segmentation, and an inability to provision compliant landing zones with operational precision.
 
-This platform provides the **Security Infrastructure Intelligence Plane**. It implements a complete **Enterprise Zero-Trust-as-Code Framework**—from modular Networking and Identity components to specialized Segmentation and Inspection hubs. By operationalizing Zero Trust landing zones as a primary architectural pillar, it ensures that your global network foundation is not just "deployed," but continuously optimized and delivered with strategic performance-aligned precision.
+This platform provides the **Security Infrastructure Intelligence Plane**. It implements a complete **Enterprise Zero-Trust-as-Code Framework**, enabling Security and Platform teams to manage the secure environment delivery as a first-class citizen. By automating the provisioning of identity-aware landing zones and orchestrating real-time micro-segmentation policies, we ensure that every organizational workload—from private APIs to sensitive database clusters—is isolated by default, audited for history, and strictly protected against lateral movement and unauthorized ingress.
 
 ---
 
-## 🏛️ Core Platform Pillars
+## 📐 Architecture Storytelling: Principal Reference Models
 
-1. **Identity-Aware LZ Foundation**: High-performance, reusable Terraform modules for provisioning identity-driven landing zones (Dev, Staging, Prod).
-2. **Hardened Micro-Segmentation**: Carrier-grade engine for orchestrating service-to-service isolation, mTLS-enforced links, and granular network zoning.
-3. **Adaptive Policy Engine**: Intelligent orchestration of IAM roles, context-aware access policies, and policy-as-code enforcement.
-4. **Traffic Inspection & Monitoring**: Advanced modeling of flow logs, deep packet inspection simulation, and real-time threat detection signals.
-5. **Posture & Compliance Fabric**: Carrier-grade evaluation of workload health signals and risk scoring against compliance baselines.
-6. **Unified Observability Integration**: Deep observability into access patterns, policy decisions, and global risk distribution.
+### 1. Principal Architecture: Global Zero Trust Landing Zone & Security Infrastructure Plane
+This diagram illustrates the end-to-end flow from IaC-driven LZ provisioning and identity federation to micro-segmented workload spokes, adaptive policy enforcement, and institutional security auditing.
+
+```mermaid
+graph LR
+    %% Subgraph Definitions
+    subgraph ProvisioningHub["ZT-IaC & Blueprints"]
+        direction TB
+        Git["Security-as-Code Repos"]
+        TF["Terraform Enterprise"]
+        Modules["Modular ZT-LZ Components"]
+    end
+
+    subgraph IntelligenceEngine["Security Infrastructure Hub"]
+        direction TB
+        API["FastAPI Provisioning Gateway"]
+        Planner["ZT-Environment Resolver"]
+        Gater["Policy & Posture Gater"]
+        Orchestrator["Deployment Orchestrator"]
+    end
+
+    subgraph WorkloadPlane["Isolated ZT-Workload Spokes"]
+        direction TB
+        VNet["Hardened Identity-Aware VNet"]
+        Mesh["mTLS Service Mesh (East-West)"]
+        PrivateLink["Private Data Endpoints"]
+    end
+
+    subgraph OperationsHub["Institutional Security Hub"]
+        direction TB
+        Scorecard["ZT-LZ Maturity Score"]
+        Analytics["Access & Risk Analytics"]
+        Audit["Forensic ZT Metadata Lake"]
+    end
+
+    subgraph DevOps["Zero-Trust-as-Code Orchestration"]
+        direction TB
+        SASE["SASE Cloud Edge"]
+        IdP["Identity Federation (Entra/Okta)"]
+        PEP["Policy Enforcement (Proxy)"]
+    end
+
+    %% Flow Arrows
+    ProvisioningHub -->|1. Commit ZT Change| API
+    API -->|2. Resolve Blueprint| Planner
+    Planner -->|3. Verify Posture| Gater
+    Gater -->|4. Execute Apply| Orchestrator
+    
+    Orchestrator -->|5. Provision Network| VNet
+    VNet -->|6. Deploy Mesh| Mesh
+    Mesh -->|7. Bind Data| PrivateLink
+    
+    API -->|8. Visualize Drift| Scorecard
+    Scorecard -->|9. Track Risk| Analytics
+    Scorecard -->|10. Record Result| Audit
+    
+    TF -->|11. Provision Hub| IntelligenceEngine
+    SASE -->|12. Gate Ingress| PEP
+    IdP -->|13. Sync Identity| VNet
+
+    %% Styling
+    classDef provision fill:#f5f5f5,stroke:#616161,stroke-width:2px;
+    classDef intel fill:#eceff1,stroke:#455a64,stroke-width:2px;
+    classDef workloads fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef ops fill:#e0f2f1,stroke:#004d40,stroke-width:2px;
+    classDef devops fill:#fffde7,stroke:#f57f17,stroke-width:2px;
+
+    class ProvisioningHub provision;
+    class IntelligenceEngine intel;
+    class WorkloadPlane workloads;
+    class OperationsHub ops;
+    class DevOps devops;
+```
+
+### 2. The ZT-LZ Lifecycle Flow
+The continuous path of a zero-trust environment from initial planning and modular provisioning to hardening, micro-segmentation, active monitoring, and forensic auditing.
+
+```mermaid
+graph LR
+    Plan["Plan ZT-Blueprint"] --> Provision["Modular Provision"]
+    Provision --> Harden["Security Harden"]
+    Harden --> Segment["Micro-Segment"]
+    Segment --> Audit["Forensic Audit"]
+```
+
+### 3. Identity-Aware Hub-and-Spoke Topology
+Strategic centralization of ZTNA and SWG gateways in a "Hub" network, with peered "Spoke" networks providing total identity-driven isolation for individual application workloads.
+
+```mermaid
+graph LR
+    User["Remote User"] --> Hub["ZT-Hub (Identity Gate)"]
+    Hub -->|VNet Peering| SpokeA["Workload Spoke A"]
+    Hub -->|VNet Peering| SpokeB["Workload Spoke B"]
+    SpokeA --- Proxy["Identity Access Proxy"]
+```
+
+### 4. Zero-Trust Micro-Segmentation Mesh
+End-to-end protection of east-west traffic between services within the landing zone by enforcing cryptographically verified identity boundaries and mTLS encryption.
+
+```mermaid
+graph LR
+    SvcA["Service A (Identity)"] -->|mTLS| SvcB["Service B (Identity)"]
+    SvcB -->|Verify Policy| SvcB
+    SvcB --> Success["Secure Segment"]
+```
+
+### 5. Adaptive Policy Enforcement Hub
+Real-time evaluation of infrastructure and access requests against institutional policies, ensuring that only compliant resources are provisioned and only verified users can connect.
+
+```mermaid
+graph TD
+    Deploy["IaC Deploy"] --> PDP["Policy Decision Point"]
+    PDP -->|OPA/Rego| Policy["ZT Policy Library"]
+    PDP -->|Compliant| Live["Active Resource"]
+    PDP -->|Violated| Block["Block & Alert"]
+```
+
+### 6. Device Posture & Identity Federation Flow
+Merging endpoint health signals (Posture) and user authentication (Identity) into a single, high-trust verification event before permitting access to the landing zone.
+
+```mermaid
+graph LR
+    User["User Identity"] --> Federation["Identity Federation"]
+    Device["Device Posture"] --> Federation
+    Federation --> Access["Verified LZ Access"]
+```
+
+### 7. Multi-Cloud Zero Trust Network Interconnect
+Securing cross-cloud traffic between landing zones using identity-aware encrypted tunnels, ensuring that trust is maintained as data traverses cloud boundaries.
+
+```mermaid
+graph LR
+    AzureLZ["Azure ZT-LZ"] -->|ZT-Interconnect| AWSLZ["AWS ZT-LZ"]
+    AWSLZ -->|Verify Token| AWSLZ
+    AzureLZ --- Tunnel["Encrypted mTLS Tunnel"]
+```
+
+### 8. Institutional ZT-LZ Health Scorecard
+Grading organizational performance based on key indicators: Verification Depth, Segmentation Integrity, and Automated Posture Attestation.
+
+```mermaid
+graph TD
+    Post["ZT-LZ Health: 95%"] --> Risk["Implicit Trust: 5%"]
+    Post --- C1["Identity Coverage (98%)"]
+    Post --- C2["Segmentation Density (88%)"]
+```
+
+### 9. Identity & RBAC for ZT-LZ Governance
+Managing fine-grained access to security hubs, network transit, and workload spokes between Security Architects, Network SREs, and Audit Leads.
+
+```mermaid
+graph TD
+    Architect["Security Architect"] --> Model["Define ZT-Models"]
+    SRE["Network SRE"] --> Transit["Manage Hub Transit"]
+    Auditor["Audit Lead"] --> Verify["Review Audit Metadata"]
+```
+
+### 10. IaC Deployment: ZT-Infrastructure-as-Code Framework
+Using modular Terraform to deploy and manage the versioned distribution of the zero-trust hubs, networking spokes, and security baselines.
+
+```mermaid
+graph LR
+    HCL["Infrastructure Code"] --> TF["Terraform Apply"]
+    TF --> Engine["ZT-LZ Control Plane"]
+    Engine --> LandingZones["Standardized ZT Environments"]
+```
+
+### 11. Metadata Lake for Forensic ZT Audit
+Storing long-term records of every infrastructure plan, identity verification event, and policy decision for institutional record-keeping and audit.
+
+```mermaid
+graph LR
+    Event["Verification Event"] --> Stream["Forensic Stream"]
+    Stream --> Lake["ZT Metadata Lake"]
+    Lake --> Trends["Verification & Risk Trends"]
+```
 
 ---
 
-## 📐 Architecture Storytelling: 12 Advanced Enterprise Diagrams
+## 🏛️ Core Landing Zone Pillars
 
-These high-level reference architectures represent enterprise-grade solutions designed for CTO-level presentations, demonstrating end-to-end data flows, strict security boundaries, and integration points across modern hybrid and multi-cloud environments.
-
-### 1. Enterprise Cloud Landing Zone (Hub & Spoke)
-*Business Purpose: Establishes a scalable, secure, and well-governed foundation for enterprise cloud workloads with centralized network inspection and identity management.*
-```mermaid
-graph TD
-    subgraph "On-Premises Corporate Network"
-        Users[Corporate Users]
-        DC[Active Directory]
-    end
-
-    subgraph "Cloud Core Infrastructure (Hub)"
-        direction TB
-        ERGateway[ExpressRoute / Direct Connect]
-        NVA[Next-Gen Firewall / WAF]
-        HubVNet[Hub Virtual Network]
-        ERGateway --> NVA
-        NVA --> HubVNet
-    end
-
-    subgraph "Cloud Workloads (Spokes)"
-        direction TB
-        SpokeApp[App Spoke VNet]
-        SpokeData[Data Spoke VNet]
-        AKS[Kubernetes Cluster]
-        SQL[(Cloud SQL / Postgres)]
-        SpokeApp --> AKS
-        SpokeData --> SQL
-    end
-
-    subgraph "Security & Identity Management"
-        IAM[Entra ID / AWS IAM]
-        SIEM[Microsoft Sentinel / SIEM]
-    end
-
-    Users -->|Private Link| ERGateway
-    DC -.->|Sync| IAM
-    HubVNet -->|VNet Peering| SpokeApp
-    HubVNet -->|VNet Peering| SpokeData
-    AKS -->|Private Endpoint| SQL
-    AKS -.->|Auth| IAM
-    HubVNet -.->|Logs| SIEM
-    SpokeApp -.->|Logs| SIEM
-```
-
-### 2. Zero Trust Security Architecture
-*Business Purpose: Implements a "never trust, always verify" model, enforcing continuous authentication, contextual access policies, and micro-segmentation across the enterprise.*
-```mermaid
-graph TD
-    subgraph "1. Verify Identity & Device"
-        User[End User / Employee]
-        Device[Managed Device]
-        MFA[Multi-Factor Auth]
-        IdP[Identity Provider]
-        User --> Device
-        Device --> MFA
-        MFA --> IdP
-    end
-
-    subgraph "2. Contextual Access Engine"
-        Policy[Zero Trust Policy Engine]
-        Risk[Risk Scoring / UEBA]
-        IdP --> Policy
-        Risk --> Policy
-    end
-
-    subgraph "3. Secure Access Edge (SSE)"
-        ZTNA[Zero Trust Network Access]
-        SWG[Secure Web Gateway]
-        CASB[Cloud App Security Broker]
-        Policy --> ZTNA
-        Policy --> SWG
-        Policy --> CASB
-    end
-
-    subgraph "4. Enterprise Resources"
-        SaaS[SaaS Applications]
-        IaaS[Cloud Workloads]
-        Data[(Sensitive Data Repositories)]
-        SWG --> SaaS
-        ZTNA --> IaaS
-        CASB --> Data
-    end
-
-    IaaS -.->|Telemetry| Risk
-    SaaS -.->|Telemetry| Risk
-```
-
-### 3. Generative AI & ML Enterprise Platform
-*Business Purpose: Provides a secure, scalable platform for building and deploying Large Language Models (LLMs) over enterprise data while protecting intellectual property.*
-```mermaid
-graph LR
-    subgraph "Client Applications"
-        Web[Web Portal]
-        Mobile[Mobile App]
-    end
-
-    subgraph "API & Security Gateway"
-        APIM[API Management]
-        WAF[Web Application Firewall]
-        APIM --> WAF
-    end
-
-    subgraph "GenAI Platform Zone"
-        Orchestrator[AI Orchestrator / LangChain]
-        LLM[Azure OpenAI / AWS Bedrock]
-        Embed[Embedding Model]
-        Orchestrator --> LLM
-        Orchestrator --> Embed
-    end
-
-    subgraph "Enterprise Data & Memory"
-        VectorDB[(Vector Database)]
-        DataLake[(Enterprise Data Lake)]
-        Indexer[Data Indexer / Crawler]
-        Indexer --> DataLake
-        Indexer --> VectorDB
-    end
-
-    Web --> APIM
-    Mobile --> APIM
-    WAF --> Orchestrator
-    Orchestrator <-->|Context Retrieval| VectorDB
-```
-
-### 4. DevSecOps & GitOps Pipeline
-*Business Purpose: Automates software delivery through a secure supply chain, embedding security scanning at every stage and enforcing infrastructure-as-code deployments.*
-```mermaid
-graph LR
-    subgraph "1. Code & Commit"
-        IDE[IDE / VS Code]
-        PreCommit[Pre-commit Hooks]
-        IDE --> PreCommit
-    end
-
-    subgraph "2. Source Control & CI"
-        Git[GitHub / GitLab]
-        SAST[SAST / SonarQube]
-        SCA[SCA / Dependabot]
-        Build[Container Build]
-        Git --> SAST
-        Git --> SCA
-        Git --> Build
-    end
-
-    subgraph "3. Artifact Repository"
-        Registry[Container Registry]
-        ImageScan[Image Vulnerability Scanner]
-        Registry --> ImageScan
-    end
-
-    subgraph "4. CD & Deployment"
-        GitOps[ArgoCD / Flux]
-        Infra[Terraform IaC]
-        GitOps --> Infra
-    end
-
-    subgraph "5. Production Environment"
-        K8s[Kubernetes Cluster]
-        Policy[OPA Gatekeeper / Kyverno]
-        K8s --> Policy
-    end
-
-    PreCommit -->|Push| Git
-    Build -->|Push Image| Registry
-    GitOps -->|Pull Image| Registry
-    GitOps -->|Deploy| K8s
-```
-
-### 5. Enterprise Data Platform (Mesh & Lakehouse)
-*Business Purpose: Democratizes data access by ingesting multi-modal sources into a governed Lakehouse, enabling advanced analytics, BI, and real-time event processing.*
-```mermaid
-graph LR
-    subgraph "Data Sources"
-        CRM[Salesforce / CRM]
-        ERP[SAP / ERP]
-        IoT[IoT Event Streams]
-    end
-
-    subgraph "Ingestion & Processing"
-        EventHub[Kafka / Event Hubs]
-        ADF[Data Factory / Airbyte]
-        Spark[Databricks / Spark Cluster]
-        CRM --> ADF
-        ERP --> ADF
-        IoT --> EventHub
-        ADF --> Spark
-        EventHub --> Spark
-    end
-
-    subgraph "Data Lakehouse"
-        Bronze[(Bronze / Raw)]
-        Silver[(Silver / Cleansed)]
-        Gold[(Gold / Curated)]
-        Spark --> Bronze
-        Bronze --> Silver
-        Silver --> Gold
-    end
-
-    subgraph "Data Consumption"
-        BI[PowerBI / Tableau]
-        ML[Machine Learning Models]
-        API[Data Service APIs]
-        Gold --> BI
-        Gold --> ML
-        Gold --> API
-    end
-```
-
-### 6. Enterprise Kubernetes (AKS/EKS) Platform
-*Business Purpose: Standardizes containerized workload orchestration with embedded security mesh, ingress routing, and native cloud-service integrations.*
-```mermaid
-graph TD
-    subgraph "Ingress & Routing"
-        LB[Cloud Load Balancer]
-        Ingress[Ingress Controller]
-        WAF[App Gateway WAF]
-        LB --> WAF
-        WAF --> Ingress
-    end
-
-    subgraph "Kubernetes Control Plane"
-        API[API Server]
-        ETCD[(etcd State)]
-        Sched[Scheduler]
-        API --> ETCD
-        API --> Sched
-    end
-
-    subgraph "Worker Nodes (App Workloads)"
-        PodA[Frontend Pods]
-        PodB[Backend Service Pods]
-        Mesh[Service Mesh / Istio]
-        Ingress --> Mesh
-        Mesh --> PodA
-        PodA --> PodB
-    end
-
-    subgraph "Platform Services"
-        CSI[Storage CSI]
-        CNI[Network CNI]
-        Sec[Runtime Security / Falco]
-        PodB --> CSI
-        PodB --> CNI
-        PodB --> Sec
-    end
-```
-
-### 7. Global Hub & Spoke Networking Architecture
-*Business Purpose: Connects global regions and on-premises datacenters via a highly available transit backbone, enforcing centralized firewalling and routing policies.*
-```mermaid
-graph TD
-    subgraph "Global Transit Backbone"
-        vWAN[Virtual WAN / Transit Gateway]
-        GlobalFW[Global NVA Firewall]
-        vWAN --> GlobalFW
-    end
-
-    subgraph "Region 1: North America"
-        Hub1[US Hub VNet]
-        Spoke1A[Prod Spoke US]
-        Spoke1B[Non-Prod Spoke US]
-        Hub1 --> Spoke1A
-        Hub1 --> Spoke1B
-    end
-
-    subgraph "Region 2: Europe"
-        Hub2[EU Hub VNet]
-        Spoke2A[Prod Spoke EU]
-        Spoke2B[Non-Prod Spoke EU]
-        Hub2 --> Spoke2A
-        Hub2 --> Spoke2B
-    end
-
-    subgraph "On-Premises / Edge"
-        HQ[Corporate HQ]
-        Branch[Branch Offices]
-    end
-
-    HQ -->|ExpressRoute / Direct Connect| vWAN
-    Branch -->|SD-WAN / IPsec| vWAN
-    vWAN --> Hub1
-    vWAN --> Hub2
-```
-
-### 8. Identity & Access Management (IAM) Broker
-*Business Purpose: Centralizes identity governance, enabling SSO, federated access, and conditional policies for employees, partners, and customers across all apps.*
-```mermaid
-graph LR
-    subgraph "External Identities"
-        B2C[Customers / B2C]
-        B2B[Partners / B2B]
-    end
-
-    subgraph "Internal Identities"
-        HR[HR System / Workday]
-        AD[On-Prem Active Directory]
-        HR -->|Provision| AD
-    end
-
-    subgraph "Identity Broker (Cloud IAM)"
-        Entra[Entra ID / Okta]
-        MFA[MFA / Authenticator]
-        CondAccess[Conditional Access Policies]
-        AD -->|Sync| Entra
-        B2C --> Entra
-        B2B --> Entra
-        Entra --> MFA
-        MFA --> CondAccess
-    end
-
-    subgraph "Enterprise Applications"
-        SaaS[O365 / Salesforce]
-        CloudApp[Cloud Native Apps]
-        Legacy[Legacy On-Prem Apps]
-        CondAccess -->|SAML / OIDC| SaaS
-        CondAccess -->|OAuth2| CloudApp
-        CondAccess -->|App Proxy| Legacy
-    end
-```
-
-### 9. Cloud Observability & Monitoring Platform
-*Business Purpose: Provides unified visibility into infrastructure, network, and application health, accelerating incident response through centralized logging and tracing.*
-```mermaid
-graph LR
-    subgraph "Telemetry Sources"
-        Infra[Cloud VMs / Network]
-        K8s[Kubernetes Metrics]
-        Apps[App Traces / APM]
-        Logs[Audit & Flow Logs]
-    end
-
-    subgraph "Collection & Routing"
-        Otel[OpenTelemetry Collector]
-        FluentBit[FluentBit / Promtail]
-        Infra --> Otel
-        K8s --> FluentBit
-        Apps --> Otel
-        Logs --> FluentBit
-    end
-
-    subgraph "Storage & Analysis"
-        Prometheus[(Prometheus)]
-        Elastic[(Elasticsearch / Loki)]
-        Jaeger[(Jaeger / Traces)]
-        Otel --> Prometheus
-        Otel --> Jaeger
-        FluentBit --> Elastic
-    end
-
-    subgraph "Visualization & Alerting"
-        Grafana[Grafana Dashboards]
-        Alert[AlertManager]
-        Pager[PagerDuty / Opsgenie]
-        Prometheus --> Grafana
-        Elastic --> Grafana
-        Jaeger --> Grafana
-        Prometheus --> Alert
-        Alert --> Pager
-    end
-```
-
-### 10. Multi-Cloud Resiliency & Active-Active BCDR
-*Business Purpose: Ensures business continuity and disaster recovery by distributing traffic across multiple cloud providers, utilizing asynchronous data replication.*
-```mermaid
-graph TD
-    subgraph "Global Traffic Routing"
-        DNS[Global DNS / Route53]
-        WAF[Global WAF / Cloudflare]
-        User[External Users] --> DNS
-        DNS --> WAF
-    end
-
-    subgraph "Primary Cloud (Azure / AWS)"
-        LB1[Load Balancer]
-        App1[Application Cluster]
-        DB1[(Primary Database)]
-        WAF --> LB1
-        LB1 --> App1
-        App1 --> DB1
-    end
-
-    subgraph "Secondary Cloud (GCP / AWS)"
-        LB2[Load Balancer]
-        App2[Application Cluster]
-        DB2[(Secondary DB - Read Replica)]
-        WAF -.->|Failover Traffic| LB2
-        LB2 --> App2
-        App2 --> DB2
-    end
-
-    subgraph "Data Replication"
-        Sync[Cross-Cloud Replication Engine]
-        DB1 -->|Async Replication| Sync
-        Sync --> DB2
-    end
-```
-
-### 11. Event-Driven Microservices Architecture
-*Business Purpose: Decouples domain services for independent scalability, using an asynchronous message bus to handle high-throughput, real-time event processing.*
-```mermaid
-graph LR
-    subgraph "Producers"
-        UI[Web/Mobile UI]
-        IoT[IoT Devices]
-        API[External API Hook]
-    end
-
-    subgraph "Event Broker"
-        Gateway[API Gateway]
-        Kafka[Event Bus / Kafka]
-        Gateway --> Kafka
-    end
-
-    subgraph "Consumers (Microservices)"
-        Order[Order Service]
-        Inventory[Inventory Service]
-        Notify[Notification Service]
-        Kafka -->|Topic: Orders| Order
-        Kafka -->|Topic: Stock| Inventory
-        Kafka -->|Topic: Alerts| Notify
-    end
-
-    subgraph "Data & State"
-        DB1[(NoSQL DB)]
-        DB2[(Relational DB)]
-        Cache[(Redis Cache)]
-        Order --> DB1
-        Inventory --> DB2
-        Notify --> Cache
-    end
-
-    UI --> Gateway
-    IoT --> Gateway
-    API --> Gateway
-```
-
-### 12. Secure Application Delivery & Edge Processing
-*Business Purpose: Protects public-facing applications from DDoS attacks and exploits at the edge, while optimizing content delivery through caching and bot mitigation.*
-```mermaid
-graph TD
-    subgraph "Edge / CDN Level"
-        User[End Users]
-        CDN[Content Delivery Network]
-        DDoS[DDoS Protection]
-        Bot[Bot Management Engine]
-        User --> CDN
-        CDN --> DDoS
-        DDoS --> Bot
-    end
-
-    subgraph "Security Perimeter"
-        WAF[Web Application Firewall]
-        API[API Gateway]
-        Bot --> WAF
-        WAF --> API
-    end
-
-    subgraph "Application Hosting"
-        AppService[App Service / ECS]
-        Serverless[Functions / Lambda]
-        API --> AppService
-        API --> Serverless
-    end
-
-    subgraph "Backend Services"
-        DB[(Managed Database)]
-        Storage[(Blob Storage)]
-        AppService --> DB
-        Serverless --> Storage
-    end
-```
+1.  **Identity-Aware Foundation**: Provisioning isolated environments where identity is the primary access boundary.
+2.  **Hardened Micro-Segmentation**: Enforcing zero-trust boundaries for all east-west and north-south traffic.
+3.  **Adaptive Policy Gating**: Automatically evaluating infrastructure compliance and access requests in real-time.
+4.  **Zero-Trust Interconnectivity**: Securing cross-cloud and hybrid traffic with identity-bound encryption.
+5.  **Multi-Dimensional Posture**: Integrating user identity and device health into every verification decision.
+6.  **Full Infrastructure Auditability**: Immutable recording of every ZT-LZ change and verification event for institutional forensics.
 
 ---
 
 ## 🛠️ Technical Stack & Implementation
 
-### Infrastructure-as-Code
-- **Framework**: Terraform 1.0+.
-- **Modules**: Reusable components for Networking, Identity, Segmentation, and Inspection.
-- **Environments**: Isolated configuration for Dev, Staging, and Production tiers.
-- **Provider**: AWS (Simulated patterns for Azure/GCP).
-- **Patterns**: Identity-Based Access, mTLS link isolation, Least-Privilege IAM.
+### Infrastructure Engine & APIs
+*   **Framework**: Terraform 1.0+ / Bicep.
+*   **Provisioning Core**: Custom logic for orchestrating multi-region, identity-aware landing zone deployments.
+*   **Policy Engine**: OPA (Open Policy Agent) for real-time IaC and access policy enforcement.
+*   **State Management**: Secure Remote Backend (S3/Blob) with State Locking and versioning.
+*   **Identity Orchestrator**: Federated OIDC/SAML integration (Entra ID, Okta) for Zero-Trust RBAC.
 
-### CI/CD & Governance
-- **Pipelines**: GitHub Actions for plan/apply workflows and linting.
-- **Policies**: Integrated validation for zero-trust naming conventions and tagging standards.
-- **Validation**: Checkov / TFLint for security and best practice auditing.
+### Landing Zone Dashboard (UI)
+*   **Framework**: React 18 / Vite.
+*   **Theme**: Slate, Zinc, Indigo (Modern high-trust aesthetic).
+*   **Visualization**: Recharts for ZT maturity scoring, risk distribution, and environment health trends.
+
+### Infrastructure & DevOps
+*   **Runtime**: AWS EKS or Azure Kubernetes Service (AKS).
+*   **Networking**: Identity-aware hub-and-spoke transit with integrated SASE and mTLS mesh.
+*   **IaC**: Modular Terraform for deploying the ZT-infrastructure hub and workload spoke distributions.
+
+---
+
+## 🏗️ IaC Mapping (Module Structure)
+
+| Module | Purpose | Real Services |
+| :--- | :--- | :--- |
+| **`infrastructure/zt_hub`** | Central management plane | EKS, PostgreSQL, Redis |
+| **`infrastructure/networking`** | Identity-aware transit fabric | VNet/VPC, ZTNA, Firewall |
+| **`infrastructure/segmentation`** | mTLS & Micro-segmentation | Istio, Envoy, App Proxy |
+| **`infrastructure/auditing`** | Forensic ZT metadata sinks | S3, Athena, Quicksight |
 
 ---
 
 ## 🚀 Deployment Guide
 
-### Local Development
+### Local Principal Environment
 ```bash
-# Clone the repository
+# Clone the ZT-LZ platform
 git clone https://github.com/devopstrio/zero-trust-network-lz.git
 cd zero-trust-network-lz
 
-# Initialize the Zero Trust LZ (Dev environment)
+# Configure environment
+cp .env.example .env
+
+# Launch the ZT-LZ stack
 make init
 
-# Plan the infrastructure deployment
-make plan
-
-# Apply the Zero Trust configuration
-make apply
-
-# Validate configuration compliance
-make validate
+# Trigger a mock infrastructure plan and identity-verification simulation
+make simulate-provision
 ```
+
+Access the Landing Zone Dashboard at `http://localhost:3000`.
 
 ---
 
 ## 📜 License
 Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+<div align="center">
+  <p>© 2026 Devopstrio. All rights reserved.</p>
+</div>
